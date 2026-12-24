@@ -1,0 +1,1454 @@
+
+
+	
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10275c">
+<title>Merry Christmas, LFS Family!</title>
+
+<style>
+:root {
+    --blue: #1746a2;
+    --navy: #07183e;
+    --red: #c62828;
+    --gold: #e4bd65;
+    --white: #ffffff;
+    --green: #16845b;
+    --light: #f5f8ff;
+    --text: #34415a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+section {
+    padding: 80px 7%;
+}
+
+button {
+    font-family: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-heading span {
+    color: var(--red);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.section-heading h2 {
+    color: var(--navy);
+    font-size: clamp(27px, 5vw, 42px);
+    margin: 13px 0;
+}
+
+.section-heading p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    color: #68758c;
+}
+
+/* SNOW */
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: white;
+    text-shadow: 0 0 8px #8dbbff;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    padding: 75px 6%;
+    background:
+        radial-gradient(circle at 15% 20%, #bd272d 0, transparent 30%),
+        radial-gradient(circle at 85% 75%, #1746a2 0, transparent 35%),
+        linear-gradient(135deg, #07183e, #10275c 60%, #173e77);
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(228,189,101,.3);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+}
+
+.hero::before {
+    width: 280px;
+    height: 280px;
+    top: -100px;
+    left: -90px;
+}
+
+.hero::after {
+    width: 350px;
+    height: 350px;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    50% { transform: translateY(-25px) rotate(15deg); }
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+}
+
+.christmas-label {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 8vw, 72px);
+    line-height: 1.12;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-description {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    color: #e5eaf6;
+    font-size: 16px;
+}
+
+.tree {
+    font-size: clamp(65px, 13vw, 105px);
+    margin: 15px 0 5px;
+    display: inline-block;
+    animation: treeGlow 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(228,189,101,.5));
+}
+
+@keyframes treeGlow {
+    50% {
+        transform: scale(1.06);
+        filter: drop-shadow(0 0 28px rgba(228,189,101,.9));
+    }
+}
+
+/* GIFT BOX */
+
+.gift-area {
+    margin: 20px auto 0;
+}
+
+.gift-instruction {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.gift-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: white;
+    display: block;
+    margin: auto;
+    padding: 12px;
+}
+
+.gift-box {
+    width: 125px;
+    height: 100px;
+    position: relative;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #e34242, #a40e20);
+    border-radius: 5px;
+    box-shadow: 0 14px 35px rgba(0,0,0,.3);
+    animation: giftBounce 2.3s ease-in-out infinite;
+}
+
+@keyframes giftBounce {
+    50% { transform: translateY(-10px); }
+}
+
+.gift-lid {
+    position: absolute;
+    width: 145px;
+    height: 27px;
+    left: -10px;
+    top: -22px;
+    background: linear-gradient(135deg, #f04b4b, #bd172a);
+    border-radius: 5px;
+    border-bottom: 4px solid #9e1520;
+    transform-origin: left bottom;
+    transition: transform .9s ease;
+    z-index: 3;
+}
+
+.gift-ribbon-vertical {
+    position: absolute;
+    width: 19px;
+    height: 100%;
+    left: calc(50% - 9px);
+    background: linear-gradient(90deg, #d3a23e, #ffe8a1, #d3a23e);
+    z-index: 2;
+}
+
+.gift-ribbon-horizontal {
+    position: absolute;
+    width: 100%;
+    height: 17px;
+    top: 42px;
+    background: linear-gradient(180deg, #ffe8a1, #d3a23e);
+    z-index: 2;
+}
+
+.gift-bow {
+    position: absolute;
+    width: 27px;
+    height: 22px;
+    top: -42px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+.gift-bow::before,
+.gift-bow::after {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 17px;
+    border: 6px solid var(--gold);
+    border-radius: 50% 50% 0 50%;
+}
+
+.gift-bow::before {
+    left: -17px;
+    transform: rotate(25deg);
+}
+
+.gift-bow::after {
+    left: 5px;
+    transform: scaleX(-1) rotate(25deg);
+}
+
+.gift-button:hover .gift-box {
+    transform: scale(1.08);
+}
+
+.gift-button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
+    border-radius: 12px;
+}
+
+.gift-button.opened .gift-lid {
+    transform: translate(-10px, -35px) rotate(-35deg);
+}
+
+.gift-button.opened .gift-box {
+    animation: none;
+}
+
+.gift-button.opened .gift-bow {
+    opacity: 0;
+    transition: .3s;
+}
+
+.open-hint {
+    display: block;
+    margin-top: 25px;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* GIFT CARD POPUP */
+
+.gift-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(3,12,35,.88);
+    backdrop-filter: blur(9px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .5s;
+}
+
+.gift-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.greeting-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 25px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 2px solid var(--gold);
+    background: linear-gradient(145deg, #fff, #fff7e9);
+    transform: translateY(35px) scale(.8);
+    transition: .6s;
+    box-shadow: 0 20px 70px rgba(228,189,101,.2);
+}
+
+.gift-overlay.active .greeting-card {
+    transform: translateY(0) scale(1);
+}
+
+.card-sparkle {
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.greeting-card .card-small {
+    color: var(--red);
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.greeting-card h2 {
+    font-size: clamp(32px, 8vw, 46px);
+    color: var(--navy);
+    margin: 15px 0;
+}
+
+.greeting-card h2 span {
+    color: var(--red);
+}
+
+.greeting-card p {
+    line-height: 1.8;
+    color: #59667a;
+    font-size: 15px;
+}
+
+.card-tree {
+    font-size: 55px;
+    margin: 15px 0;
+}
+
+.card-button {
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 24px;
+    margin-top: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.card-button:hover {
+    background: var(--blue);
+    transform: translateY(-3px);
+}
+
+.close-card {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+/* MUSIC CONTROL */
+
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 18px;
+    z-index: 90;
+    background: var(--red);
+    color: white;
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+/* INTRO LETTER */
+
+.intro {
+    background: white;
+}
+
+.intro-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 42px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #fff, #fff5f1);
+    border: 1px solid #f0d7d3;
+    box-shadow: 0 15px 45px rgba(16,39,92,.07);
+    text-align: center;
+}
+
+.intro-card h3 {
+    color: var(--navy);
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.intro-card p {
+    font-size: 16px;
+    line-height: 2;
+    color: #53627b;
+    margin-bottom: 15px;
+}
+
+.signature {
+    margin-top: 25px;
+    color: var(--red);
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+/* CONVENERS */
+
+.conveners {
+    background: linear-gradient(180deg, #fff6f2, #eaf1ff);
+}
+
+.conveners-grid {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 28px;
+}
+
+.person-card {
+    background: white;
+    padding: 17px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #eee1d9;
+    box-shadow: 0 12px 35px rgba(16,39,92,.08);
+    transition: .3s;
+}
+
+.person-card:hover,
+.family-card:hover {
+    transform: translateY(-6px);
+}
+
+.person-card img {
+    width: 100%;
+    height: 275px;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #e5ecf8;
+}
+
+.person-card h3 {
+    color: var(--navy);
+    margin-top: 18px;
+    font-size: 21px;
+}
+
+.person-card .role {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 8px 0 12px;
+}
+
+.person-card p {
+    font-size: 14px;
+    color: #65728a;
+    line-height: 1.7;
+}
+
+/* FAMILY */
+
+.family {
+    background: white;
+}
+
+.family-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 20px;
+}
+
+.family-card {
+    background: #fffafa;
+    border: 1px solid #f0e5e3;
+    border-radius: 17px;
+    padding: 12px;
+    text-align: center;
+    transition: .3s;
+    box-shadow: 0 8px 25px rgba(16,39,92,.05);
+}
+
+.family-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #e5ecf8;
+}
+
+.family-card h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin: 14px 0 6px;
+}
+
+.family-card span {
+    font-size: 11px;
+    color: var(--red);
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* MEMORIES */
+
+.memories {
+    background:
+        radial-gradient(circle at 10% 10%, #244c91, transparent 35%),
+        linear-gradient(135deg, #10275c, #07183e);
+    color: white;
+}
+
+.memories .section-heading h2 {
+    color: white;
+}
+
+.memories .section-heading p {
+    color: #d4def0;
+}
+
+.memory-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 42px;
+    text-align: center;
+    border: 1px solid rgba(228,189,101,.5);
+    border-radius: 22px;
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(10px);
+}
+
+.memory-icons {
+    font-size: 34px;
+    margin-bottom: 24px;
+    letter-spacing: 10px;
+}
+
+.memory-box h3 {
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.memory-box p {
+    line-height: 2;
+    color: #e0e8f7;
+}
+
+/* CHRISTMAS WISH */
+
+.wish {
+    text-align: center;
+    background: linear-gradient(135deg, #fff, #fff1ed);
+}
+
+.wish-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.wish h2 {
+    font-size: clamp(35px, 7vw, 60px);
+    color: var(--navy);
+    margin-bottom: 25px;
+}
+
+.wish h2 span {
+    color: var(--red);
+}
+
+.wish p {
+    font-size: 17px;
+    line-height: 2;
+    color: #5e6b80;
+}
+
+.wish-tree {
+    font-size: 75px;
+    margin: 25px 0;
+}
+
+/* CLOSING */
+
+.closing {
+    background: linear-gradient(135deg, #07183e, #153d78);
+    color: white;
+    text-align: center;
+    padding: 95px 7%;
+}
+
+.closing h2 {
+    font-size: clamp(30px, 6vw, 50px);
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.closing p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 2;
+    font-size: 17px;
+    color: #e0e8f7;
+}
+
+.closing .final-line {
+    margin-top: 30px;
+    font-size: 19px;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+footer {
+    background: #06132f;
+    color: #bfcbe0;
+    padding: 25px 15px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .family-grid {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+    }
+}
+
+@media(max-width: 700px) {
+    section {
+        padding: 65px 5%;
+    }
+
+    .family-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 13px;
+    }
+
+    .family-card img {
+        height: 165px;
+    }
+
+    .person-card {
+        padding: 10px;
+    }
+
+    .person-card img {
+        height: 205px;
+    }
+
+    .intro-card,
+    .memory-box {
+        padding: 28px 20px;
+    }
+}
+
+@media(max-width: 390px) {
+    .conveners-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .person-card img {
+        height: 270px;
+    }
+
+    .family-card img {
+        height: 140px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow-container" aria-hidden="true"></div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic"
+       src="Christmas.mp3"
+       loop
+       preload="auto"></audio>
+
+<button class="music-control"
+        id="musicControl"
+        type="button"
+        aria-label="Play background music">
+    ♪ Play Music
+</button>
+
+
+<!-- CHRISTMAS ENTRANCE -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="christmas-label">
+            A SPECIAL CHRISTMAS SURPRISE
+        </div>
+
+        <h1>
+            Merry Christmas,<br>
+            <span>LFS Family!</span>
+        </h1>
+
+        <p class="hero-description">
+            Some connections begin with a challenge.
+            Some become memories that last a lifetime.
+            This Christmas, we celebrate the people who
+            made this journey special.
+        </p>
+
+        <div class="tree">🎄</div>
+
+        <div class="gift-area">
+
+            <p class="gift-instruction">
+                A LITTLE SOMETHING FOR YOU...
+            </p>
+
+            <button class="gift-button"
+                    id="giftButton"
+                    type="button"
+                    aria-label="Open your Christmas gift">
+
+                <div class="gift-box">
+
+                    <div class="gift-lid"></div>
+                    <div class="gift-bow"></div>
+
+                    <div class="gift-ribbon-vertical"></div>
+                    <div class="gift-ribbon-horizontal"></div>
+
+                </div>
+
+                <span class="open-hint">
+                    TAP TO OPEN YOUR GIFT
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+
+<!-- GIFT REVEAL POPUP -->
+
+<div class="gift-overlay" id="giftOverlay">
+
+    <div class="greeting-card">
+
+        <button class="close-card"
+                id="closeCard"
+                aria-label="Close greeting card">
+            &times;
+        </button>
+
+        <div class="card-sparkle">✦ ✨ ✦</div>
+
+        <div class="card-small">
+            A GIFT FROM MMTECH
+        </div>
+
+        <h2>
+            Merry <span>Christmas!</span>
+        </h2>
+
+        <div class="card-tree">🎄</div>
+
+        <p>
+            To a wonderful family of dreamers,
+            learners and beautiful connections.
+
+            This little gift comes with a big thank you
+            for being part of this journey.
+        </p>
+
+        <button class="card-button" id="readMessage">
+            Read Our Christmas Message
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- COLLECTIVE APPRECIATION -->
+
+<section class="intro" id="letter">
+
+    <div class="section-heading reveal">
+        <span>A MESSAGE FROM THE HEART</span>
+        <h2>To My Wonderful LFS Family</h2>
+        <p>
+            A little message for the people who made
+            this journey worth remembering.
+        </p>
+    </div>
+
+    <div class="intro-card reveal">
+
+        <h3>Dear LFS Family,</h3>
+
+        <p>
+            As we celebrate this beautiful Christmas season,
+            I wanted to take a moment to appreciate every one
+            of you.
+        </p>
+
+        <p>
+            When this challenge began, we came together with
+            different backgrounds, experiences, goals and
+            expectations. We were connected by one challenge,
+            but along the way, we shared ideas, encouraged
+            one another, learned together and created memories.
+        </p>
+
+        <p>
+            To Jennifer Sunday and Mr Paul, thank you for
+            bringing this community together and giving us
+            an opportunity to learn, connect and grow.
+        </p>
+
+        <p>
+            To every member of this family, thank you for
+            your contributions, your support, your engagement
+            and the little moments that made this experience
+            memorable.
+        </p>
+
+        <p>
+            We may not have met everyone physically, but
+            this journey has reminded us that meaningful
+            connections can begin even through a screen.
+        </p>
+
+        <p>
+            I created this little space as a token of
+            appreciation. It may be a simple website, but
+            the thought behind it is sincere.
+        </p>
+
+        <p>
+            May this Christmas bring you peace, happiness,
+            renewed strength and beautiful opportunities.
+            May the relationships we have built continue
+            to grow long after this challenge.
+        </p>
+
+        <div class="signature">
+            With love and appreciation,<br>
+            MMTech
+        </div>
+
+    </div>
+</section>
+
+
+<!-- THE CONVENERS -->
+
+<section class="conveners">
+
+    <div class="section-heading reveal">
+        <span>WITH SPECIAL APPRECIATION</span>
+        <h2>The People Who Brought Us Together</h2>
+        <p>
+            A special recognition to the two conveners
+            whose efforts brought this community together.
+        </p>
+    </div>
+
+    <div class="conveners-grid">
+
+        <div class="person-card reveal">
+
+            <img src="PICTURES\JENNY 6.jpg"
+                 alt="Jennifer Sunday"
+                 loading="lazy">
+
+            <h3>Jennifer Sunday</h3>
+
+            <div class="role">CONVENER</div>
+
+            <p>
+                Thank you for your vision, dedication and
+                the opportunity to be part of this journey.
+                Your efforts have helped create a community
+                where people can learn and connect.
+            </p>
+
+        </div>
+
+        <div class="person-card reveal">
+
+            <img src="PICTURES\MR PAUL 2.jpg"
+                 alt="Mr Paul"
+                 loading="lazy">
+
+            <h3>Mr Paul</h3>
+
+            <div class="role">CONVENER</div>
+
+            <p>
+                Thank you for your contribution to this
+                journey and for helping bring people
+                together through the LFS challenge.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- THE LFS FAMILY -->
+
+<section class="family">
+
+    <div class="section-heading reveal">
+        <span>ONE COMMUNITY, MANY STORIES</span>
+        <h2>The LFS Family</h2>
+        <p>
+            Different people, different journeys,
+            one beautiful community. This space is
+            dedicated to every member of our family.
+        </p>
+    </div>
+
+    <div class="family-grid">
+
+        <!-- <div class="family-card reveal">
+            <img src="PICTURES\YEMISI.jpg" alt="LFS family member" loading="lazy">
+            <h3>YEMISI</h3>
+            <span>LFS FAMILY</span>
+        </div> -->
+
+        <div class="family-card reveal">
+            <img src="PICTURES\LINKDIN.jpg" alt="LFS family member" loading="lazy">
+            <h3>OUR DEAR LINKDIN</h3>
+            <span></span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\LFS LOGO.png" alt="LFS family member" loading="lazy">
+            <h3>LFS</h3>
+            <span>THE FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\YEMISI.jpg" alt="LFS family member" loading="lazy">
+            <h3>YEMISI</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\SOMTOOCHUKWU.jpg" alt="LFS family member" loading="lazy">
+            <h3>TOCHUKWU</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\ONAKOYA.jpg" alt="LFS family member" loading="lazy">
+            <h3>ONAKOYA</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\OGUNJIMI TAIWO.jpg" alt="LFS family member" loading="lazy">
+            <h3>PICTURES\OGUNJIMI TAIWO.jpg</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\OGHENETEGA.jpg" alt="LFS family member" loading="lazy">
+            <h3>ANTHONY</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\LAWRENCE.jpg" alt="LFS family member" loading="lazy">
+            <h3>LAWRENCE THE BRIGHT ONE</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\KOFOROWOLA (1).jpg" alt="LFS family member" loading="lazy">
+            <h3>FOLADE</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\FULFIL WEME.jpg" alt="LFS family member" loading="lazy">
+            <h3>GOZIM</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\EMMANUEL 2.jpg" alt="LFS family member" loading="lazy">
+            <h3>EMMY</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\EKADE.jpg" alt="LFS family member" loading="lazy">
+            <h3>OYINDOUBRA EKADE</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\COSMAS DAVID 2.jpg" alt="LFS family member" loading="lazy">
+            <h3>DAVID</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\ADEDOYIN.jpg" alt="LFS family member" loading="lazy">
+            <h3>LISA</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\CHISOM.jpg" alt="LFS family member" loading="lazy">
+            <h3>CHISOM</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\AGNES.jpg" alt="LFS family member" loading="lazy">
+            <h3>AGNES</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\ABIAKU.jpg" alt="LFS family member" loading="lazy">
+            <h3>PRINCESS</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <div class="family-card reveal">
+            <img src="PICTURES\TIMIKORUN FRANK.jpg" alt="LFS family member" loading="lazy">
+            <h3>TIMI FRANK</h3>
+            <span>LFS FAMILY</span>
+        </div>
+
+        <!-- <div class="family-card reveal">
+            <img src="images/participant-20.jpg" alt="LFS family member" loading="lazy">
+            <h3>Participant Name 20</h3>
+            <span>LFS FAMILY</span>
+        </div> -->
+
+    </div>
+</section>
+
+
+<!-- MEMORIES -->
+
+<section class="memories">
+
+    <div class="section-heading reveal">
+        <span style="color:#e4bd65;">MOMENTS WORTH KEEPING</span>
+        <h2>Our Journey, Our Memories</h2>
+        <p>
+            Every post, every interaction, every lesson
+            and every laugh contributed to this experience.
+        </p>
+    </div>
+
+    <div class="memory-box reveal">
+
+        <div class="memory-icons">📸 💬 🤝 ✨</div>
+
+        <h3>More Than Just A Challenge</h3>
+
+        <p>
+            The days gave us opportunities to learn,
+            express ourselves, share our experiences and
+            discover the value of showing up consistently.
+
+            There were busy days, funny moments, unexpected
+            lessons and people who made the journey worthwhile.
+
+            These are memories worth keeping.
+        </p>
+
+        <p style="margin-top:20px;color:#e4bd65;">
+            Some moments are too special to be forgotten.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CHRISTMAS WISH -->
+
+<section class="wish">
+
+    <div class="wish-content reveal">
+
+        <div class="section-heading">
+            <span>SEASON'S GREETINGS</span>
+            <h2>Merry Christmas <span>Everyone!</span></h2>
+        </div>
+
+        <div class="wish-tree">🎄</div>
+
+        <p>
+            May your homes be filled with joy, your hearts
+            with peace and your lives with opportunities
+            worth celebrating.
+
+            May the coming year bring new connections,
+            greater achievements, meaningful friendships
+            and reasons to be grateful.
+
+            Wherever life takes each of us, may we continue
+            to encourage one another and celebrate one
+            another's progress.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CLOSING -->
+
+<section class="closing">
+
+    <div class="reveal">
+
+        <h2>As WE WRAP THE CHALLENGE...</h2>
+
+        <p>
+            The challenge may have an ending,
+            but the connections don't have to.
+
+            Thank you for being part of this journey.
+            Thank you for being part of this family.
+        </p>
+
+        <div class="final-line">
+            With love, MMTech ❤️
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>A little Christmas gift for the LFS Family.</p>
+
+    <p>Designed with love by <strong>MMTech</strong></p>
+
+    <p>Merry Christmas & Happy New Year!</p>
+
+</footer>
+
+
+<script>
+
+/* FALLING SNOW */
+
+const snowContainer = document.getElementById("snow-container");
+
+for (let i = 0; i < 45; i++) {
+
+    const snow = document.createElement("span");
+
+    snow.className = "snowflake";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "%";
+    snow.style.fontSize = (8 + Math.random() * 12) + "px";
+    snow.style.animationDuration = (6 + Math.random() * 12) + "s";
+    snow.style.animationDelay = (Math.random() * 10) + "s";
+
+    snowContainer.appendChild(snow);
+}
+
+
+/* GIFT OPENING */
+
+const giftButton = document.getElementById("giftButton");
+const giftOverlay = document.getElementById("giftOverlay");
+const closeCard = document.getElementById("closeCard");
+const readMessage = document.getElementById("readMessage");
+
+let giftOpened = false;
+
+giftButton.addEventListener("click", () => {
+
+    if (giftOpened) return;
+
+    giftOpened = true;
+
+    giftButton.classList.add("opened");
+
+    // Start background music from this user interaction.
+    startMusic();
+
+    // Give the box-opening animation time to play.
+    setTimeout(() => {
+        giftOverlay.classList.add("active");
+    }, 750);
+
+});
+
+
+function closeGiftCard() {
+    giftOverlay.classList.remove("active");
+}
+
+closeCard.addEventListener("click", closeGiftCard);
+
+readMessage.addEventListener("click", () => {
+
+    closeGiftCard();
+
+    document.getElementById("letter").scrollIntoView({
+        behavior: "smooth"
+    });
+
+});
+
+
+giftOverlay.addEventListener("click", (event) => {
+
+    if (event.target === giftOverlay) {
+        closeGiftCard();
+    }
+
+});
+
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+        closeGiftCard();
+    }
+
+});
+
+
+/* BACKGROUND MUSIC */
+
+const music = document.getElementById("backgroundMusic");
+const musicControl = document.getElementById("musicControl");
+
+let musicStarted = false;
+
+function updateMusicButton() {
+
+    if (music.paused) {
+        musicControl.textContent = "♪ Play Music";
+        musicControl.setAttribute("aria-label", "Play background music");
+    } else {
+        musicControl.textContent = "♫ Music On";
+        musicControl.setAttribute("aria-label", "Pause background music");
+    }
+
+}
+
+function startMusic() {
+
+    if (musicStarted && !music.paused) return;
+
+    musicStarted = true;
+
+    music.play()
+        .then(() => {
+            updateMusicButton();
+        })
+        .catch(() => {
+            updateMusicButton();
+        });
+
+}
+
+musicControl.addEventListener("click", () => {
+
+    if (music.paused) {
+
+        startMusic();
+
+    } else {
+
+        music.pause();
+        updateMusicButton();
+
+    }
+
+});
+
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+music.addEventListener("ended", updateMusicButton);
+
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+        observer.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("show");
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
